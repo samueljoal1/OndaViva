@@ -88,3 +88,21 @@ Para publicar el frontend, sirve la raíz del proyecto con GitHub Pages u otro h
 - [`documentation/ADMIN_OPERADORES.md`](documentation/ADMIN_OPERADORES.md): despliegue y comprobación de la Edge Function.
 - [`documentation/DEPLOYMENT_GITHUB_PAGES.md`](documentation/DEPLOYMENT_GITHUB_PAGES.md): publicación estática.
 - [`documentation/QA_CASOS_PRUEBA.md`](documentation/QA_CASOS_PRUEBA.md): matriz manual de QA.
+
+## Mejoras de esta entrega
+
+- Perfil con preferencias de tema y tamaño de letra por cuenta en el navegador, y cambio de contraseña.
+- Exportación CSV desde la Bitácora de relevos.
+- Archivado individual o masivo de presentadores para conservar el historial.
+- Creación de programas con varias franjas semanales, incluyendo domingo.
+- Descarga imprimible del calendario mensual a PDF mediante el diálogo de impresión del navegador.
+- Validaciones adicionales en la interfaz y migración SQL para validaciones del lado del servidor.
+- Guía paso a paso para crear cuentas coordinadora y operador, desplegar la función de alta de operadores y añadir más operadores.
+
+Consulta `documentation/CONFIGURAR_CUENTAS_DEMO.md` antes de crear usuarios o aplicar migraciones.
+
+
+### Actualización de diciembre de 2026
+- Operadores: Edge Function con cabeceras CORS ampliadas y errores de conexión más claros. Desplegar con `supabase functions deploy create-operator`.
+- Presentadores: orden alfabético, eliminación permanente individual y masiva mediante funciones SQL protegidas para coordinación. Ejecutar `supabase/migrations/20261201_presenter_permanent_delete.sql` antes de usar las opciones de eliminar.
+- La eliminación permanente borra los relevos históricos relacionados, asignaciones, horarios y disponibilidades; realizar backup antes.

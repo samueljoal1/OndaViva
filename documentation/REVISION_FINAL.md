@@ -18,16 +18,17 @@ Se contrastó el código y los documentos `QA_CASOS_PRUEBA.md`, `matriz_permisos
 - Presentadores: consulta, creación/edición, activar/desactivar y estadísticas por presentador.
 - Programas: gestión de programas, franjas y asignaciones.
 - Horarios/disponibilidad: jornadas recurrentes, excepciones y agenda calendario.
-- Reportes: resumen y exportación CSV; no hay impresión ni exportación PDF mensual.
+- Reportes: resumen, gráficas, exportación CSV, equilibrio semanal de carga y listado de programas activos sin titular vigente.
+- Informe mensual de relevos imprimible/guardable como PDF desde el corte mensual.
 - Copias: JSON y restauración/upsert.
 - Auditoría: consulta para coordinadora.
 - Roles de coordinadora y operador.
 
-### Brechas frente al Web Challenge
-- **Nivel 1:** hay datos de demostración en SQL y se puede vaciar la bitácora, pero no existe una acción para restablecer todo el conjunto de datos de demostración.
-- **Nivel 2:** se muestran totales y horas mensuales, pero no un listado de programas sin cobertura.
-- **Nivel 3:** las sugerencias priorizan menor carga semanal, pero no hay una vista o métrica específica de equilibrio entre presentadores.
-- **Nivel 3:** falta un informe mensual imprimible o exportable a PDF.
+### Revisión de requisitos del Web Challenge
+- **Nivel 1:** formulario con validaciones, límite semanal aplicado también en base de datos, bitácora por fecha descendente, confirmaciones para sugerencias/eliminaciones, persistencia en Supabase, métricas individuales, acción para vaciar la bitácora y diseño responsive.
+- **Nivel 2:** búsqueda y filtros, resumen mensual, alertas de pendientes para hoy/mañana, administración de presentadores y programas, y exportación CSV.
+- **Nivel 3:** detección de cruces y jornadas, copias JSON con restauración, comparación semanal de carga, informe mensual imprimible/guardable como PDF y gráficas.
+- Las listas de presentadores de los formularios se ordenan alfabéticamente en español. Las sugerencias cuentan asignaciones pendientes y cubiertas, evitan duplicar la carga del relevo editado y desempatan por nombre.
 
 ## Pendiente de validar en instancia Supabase real
 No se ejecutaron pruebas de integración contra Supabase, ni se simularon cuentas reales en el navegador. La revisión de código no equivale a QA funcional. Antes de entregar/publicar:

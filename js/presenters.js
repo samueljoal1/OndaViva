@@ -91,7 +91,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       return;
     }
 
-    records = data || [];
+    records = (data || []).sort((a, b) => String(a.full_name || "").localeCompare(String(b.full_name || ""), "es", { sensitivity: "base" }));
     $("presenter-count").textContent = `${records.length} REGISTROS`;
     renderRows();
     setConnection("DIRECTORIO ACTUALIZADO", "online");

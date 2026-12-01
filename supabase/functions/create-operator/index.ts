@@ -2,12 +2,12 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info',
+  'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info, x-supabase-api-version',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 }
 
 Deno.serve(async (req) => {
-  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
+  if (req.method === 'OPTIONS') return new Response('ok', { status: 200, headers: corsHeaders })
   if (req.method !== 'POST') return new Response(JSON.stringify({ error: 'Método no permitido' }), { status: 405, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
 
   try {
@@ -25,7 +25,16 @@ Deno.serve(async (req) => {
 
     const admin = createClient(url, secretKey, { auth: { persistSession: false } })
     const { data: callerProfile, error: profileError } = await admin.from('profiles').select('role,is_active').eq('id', caller.user.id).single()
-    if (profileError || !callerProfile?.is_active || callerProfile.role !== 'coordinator') return json({ error: 'Solo una coordinadora activa puede crear operadores.' }, 403)
+    if (profileError) {
+      console.error('Failed to read caller profile during operator authorization.', {
+        code: profileError.code,
+        message: profileError.message,
+      })
+      return json({ error: 'No se pudo verificar tu perfil. Revisa los logs de create-operator.' }, 500)
+    }
+    if (!callerProfile?.is_active || callerProfile.role !== 'coordinator') {
+      return json({ error: 'Solo una coordinadora activa puede crear operadores.' }, 403)
+    }
 
     const body = await req.json()
     const display_name = String(body.display_name || '').trim()
