@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121827">
+  <title>Presentadores | Onda Viva</title>
+  <link rel="icon" type="image/svg+xml" href="assets/onda-viva-logo.svg"><link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/responsive.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/presenters.js" defer></script>
+</head>
+<body>
+  <main class="dashboard-shell">
+    <header class="dashboard-topbar">
+      <a class="brand" href="app.html" aria-label="Onda Viva, panel general">
+        <span class="brand-mark"><img src="assets/onda-viva-logo.svg" alt="" width="48" height="48"></span>
+        <span><strong>ONDA VIVA</strong><small>CONSOLA DE CONTROL</small></span>
+      </a>
+      <div class="account-area">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Cambiar tema">☾ <span>Modo oscuro</span></button>
+        <div class="account-copy">
+          <span id="account-name">CARGANDO PERFIL</span>
+          <small id="account-role">VERIFICANDO ACCESO</small>
+        </div>
+        <button id="logout" class="outline-button" type="button">CERRAR SESIÓN</button>
+      </div>
+    </header>
+
+    <nav class="module-nav" aria-label="Navegación principal">
+      <a href="app.html">Panel general</a>
+      <a href="presenters.html" aria-current="page">Presentadores</a>
+      <span>Programas · Próximamente</span>
+      <span>Relevos · Próximamente</span>
+    </nav>
+
+    <section class="dashboard-heading">
+      <div>
+        <p class="eyebrow">GESTIÓN DE PERSONAL · ONDA VIVA</p>
+        <h1>Presenta<em>dores.</em></h1>
+        <p class="intro">Consulta y administra el directorio de presentadores de la emisora.</p>
+      </div>
+      <button id="new-presenter" class="secondary-button" type="button" hidden>＋ NUEVO PRESENTADOR</button>
+    </section>
+
+    <section class="connection-strip" aria-live="polite">
+      <span class="connection-light" id="connection-light"></span>
+      <div><small>ESTADO DE CONEXIÓN</small><strong id="connection-status">VERIFICANDO</strong></div>
+      <span id="presenter-count" class="connection-meta">— REGISTROS</span>
+    </section>
+
+    <section class="presenters-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">DIRECTORIO</p><h2>Registro de presentadores</h2></div>
+        <label class="search-control">
+          <span class="sr-only">Buscar presentador</span>
+          <input id="presenter-search" type="search" placeholder="Buscar por nombre o código…" autocomplete="off">
+        </label>
+      </div>
+
+      <div id="page-message" class="dashboard-message" role="status" aria-live="polite" hidden></div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr>
+            <th>CÓDIGO</th><th>PRESENTADOR/A</th><th>ESTADO</th><th>DISPONIBLE PARA RELEVOS</th><th id="actions-heading" hidden>ACCIONES</th>
+          </tr></thead>
+          <tbody id="presenters-body">
+            <tr><td colspan="5" class="empty-cell">Cargando directorio…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="data-note">Los operadores pueden consultar el directorio. La creación, edición y eliminación están reservadas a la coordinadora mediante las políticas RLS de Supabase.</p>
+    </section>
+
+    <footer class="dashboard-footer">ONDA VIVA · GESTIÓN DE PRESENTADORES</footer>
+  </main>
+
+  <dialog id="presenter-dialog" class="presenter-dialog">
+    <form id="presenter-form" class="presenter-form" method="dialog">
+      <div class="dialog-heading">
+        <div><p class="eyebrow">FICHA DE PERSONAL</p><h2 id="dialog-title">Nuevo presentador</h2></div>
+        <button type="button" id="close-dialog" class="dialog-close" aria-label="Cerrar">×</button>
+      </div>
+      <input type="hidden" id="presenter-id">
+      <label for="presenter-code">Código</label>
+      <input id="presenter-code" name="code" type="text" maxlength="24" placeholder="Ej. OV035">
+      <label for="presenter-name">Nombre completo</label>
+      <input id="presenter-name" name="full_name" type="text" maxlength="120" required>
+      <label for="presenter-notes">Observaciones</label>
+      <textarea id="presenter-notes" name="notes" rows="3" maxlength="1000" placeholder="Información adicional (opcional)"></textarea>
+      <label class="check-row"><input id="presenter-active" type="checkbox" checked> <span>Presentador activo</span></label>
+      <label class="check-row"><input id="presenter-reliefs" type="checkbox" checked> <span>Puede cubrir relevos</span></label>
+      <p id="form-message" class="form-message" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" id="cancel-dialog" class="outline-button">CANCELAR</button>
+        <button type="submit" id="save-presenter" class="primary-button">GUARDAR PRESENTADOR</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

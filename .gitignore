@@ -1,0 +1,22 @@
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
+.cache/
+/dist/
+/build/
+.env
+.env.*
+!.env.example
+*.log
+*.local
+*.local.*
+js/config.local.js
+supabase/functions/.env
+*.pem
+*.key
+credentials.json
+service-account*.json
+# Never commit private credentials or service-role keys
+supabase/.temp/

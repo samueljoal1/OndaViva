@@ -1,0 +1,196 @@
+html {
+  scroll-padding-top: calc(16px + env(safe-area-inset-top));
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+@media (max-width: 1024px) {
+  .nav-item,
+  .account-area .theme-toggle,
+  .account-area .outline-button,
+  .filters button,
+  .modal-actions button,
+  .dialog-actions button,
+  .table-action,
+  .tiny-button {
+    min-height: 44px;
+  }
+
+  .filters input,
+  .filters select,
+  .form-field input,
+  .form-field select,
+  .form-field textarea,
+  .login-card input,
+  .search-control input {
+    min-height: 44px;
+    font-size: 16px !important;
+  }
+}
+
+@media (max-width: 760px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  .dashboard-topbar {
+    padding-top: calc(10px + env(safe-area-inset-top));
+  }
+
+  .sidebar {
+    padding-right: calc(8px + env(safe-area-inset-right));
+    padding-bottom: calc(7px + env(safe-area-inset-bottom));
+    padding-left: calc(8px + env(safe-area-inset-left));
+  }
+
+  .sidebar nav {
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: 12px;
+    scroll-snap-type: x proximity;
+    touch-action: pan-x;
+  }
+
+  .nav-item {
+    min-height: 48px;
+    scroll-snap-align: start;
+  }
+
+  .account-area .theme-toggle,
+  .account-area .outline-button,
+  .filters button,
+  .modal-actions button,
+  .dialog-actions button,
+  .table-action,
+  .tiny-button {
+    min-height: 44px;
+  }
+
+  .filters input,
+  .filters select,
+  .form-field input,
+  .form-field select,
+  .form-field textarea,
+  .login-card input,
+  .search-control input {
+    min-height: 44px;
+    font-size: 16px !important;
+  }
+
+  .table-wrap {
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+
+  .calendar-toolbar {
+    min-width: 0;
+    align-items: center;
+  }
+
+  .calendar-toolbar > div:first-child {
+    min-width: 0;
+  }
+
+  .calendar-toolbar h2 {
+    overflow-wrap: anywhere;
+    font-size: clamp(25px, 7vw, 36px);
+  }
+
+  .calendar-controls {
+    flex: 0 0 auto;
+    align-items: center;
+  }
+
+  .calendar-controls .secondary-button {
+    width: auto;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .calendar-controls [data-calendar="today"] {
+    min-width: 58px;
+  }
+
+  .calendar-foot {
+    flex-wrap: wrap;
+    line-height: 1.6;
+  }
+
+  .calendar-legend,
+  .chart-legend {
+    line-height: 1.6;
+  }
+
+  .modal,
+  .presenter-dialog {
+    width: calc(100% - 16px - env(safe-area-inset-left) - env(safe-area-inset-right));
+    max-width: 680px;
+    max-height: calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    margin: auto;
+  }
+
+  .modal-card,
+  .presenter-form {
+    max-height: calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 20vh;
+  }
+
+  .modal-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, #211d1aee, #211d1a);
+  }
+
+  .login-wrap {
+    min-height: 100dvh;
+    padding-top: max(20px, env(safe-area-inset-top));
+    padding-right: max(20px, env(safe-area-inset-right));
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+    padding-left: max(20px, env(safe-area-inset-left));
+  }
+
+  .dashboard-shell {
+    min-height: 100dvh;
+    padding-top: max(20px, env(safe-area-inset-top));
+    padding-right: max(12px, env(safe-area-inset-right));
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+    padding-left: max(12px, env(safe-area-inset-left));
+  }
+
+  .landing-shell {
+    min-height: 100dvh;
+    padding-top: max(18px, env(safe-area-inset-top));
+    padding-right: max(18px, env(safe-area-inset-right));
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+    padding-left: max(18px, env(safe-area-inset-left));
+  }
+
+  .landing-trust {
+    flex-wrap: wrap;
+    line-height: 1.6;
+  }
+}
+
+@media (max-width: 420px) {
+  .calendar-controls .secondary-button {
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .notebook-grid {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+
+  .weekday-row,
+  .month-grid {
+    min-width: 350px;
+  }
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="ONDA VIVA retro microphone">
+ <rect x="5" y="5" width="118" height="118" rx="8" fill="#171411" stroke="#f15a3c" stroke-width="4"/>
+ <!-- Angular vintage broadcast microphone capsule -->
+ <path d="M44 17h40l8 9v42l-8 9H44l-8-9V26z" fill="#f4e8d6" stroke="#f15a3c" stroke-width="4" stroke-linejoin="miter"/>
+ <path d="M43 23h42v48H43z" fill="#f15a3c"/>
+ <path d="M48 29h32v5H48zm0 10h32v5H48zm0 10h32v5H48zm0 10h32v5H48z" fill="#261c17"/>
+ <!-- hard-edged yoke and stem -->
+ <path d="M32 51v21l13 12h38l13-12V51" fill="none" stroke="#f4e8d6" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/>
+ <path d="M58 83v14h12V83M44 99h40v8H44z" fill="#f4e8d6" stroke="#f15a3c" stroke-width="3"/>
+ <path d="M20 37v14m-6-10v6m94-16v20m6-15v10" stroke="#f15a3c" stroke-width="4" stroke-linecap="square"/>
+ <path d="M21 112h86" stroke="#f15a3c" stroke-width="3"/>
+</svg>
